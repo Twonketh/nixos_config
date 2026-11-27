@@ -13,7 +13,7 @@
   time.timeZone = "Europe/Stockholm";
 
   # FILL IN: use the same username you pick in the installer
-  users.users.YOURNAME = {
+  users.users.saga = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" ];
   };
