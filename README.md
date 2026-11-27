@@ -1,2 +1,2 @@
 # nixos_config
-my very own nixos config with caeleste :p
+my very own nixos config with caelestia :p
