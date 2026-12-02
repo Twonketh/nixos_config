@@ -1,14 +1,14 @@
 {
-  description = "My NixOS config";
+  description = "My NixOS config"; #Just for humans
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-  };
+  }; # This is the flake input that provides the Nixpkgs package set. Essentially what different things my specific repo should use to build the system. In this case, it is using the unstable channel of NixOS.
 
   outputs = { nixpkgs, ... }: {
-    nixosConfigurations.kronus = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      modules = [ ./hosts/kronus/configuration.nix ];
+    nixosConfigurations.kronus = nixpkgs.lib.nixosSystem {#nixosSystem makes the settings into a full operating system.
+      system = "x86_64-linux";#Type of processor architecture. In this case, it is a 64-bit Intel/AMD processor.
+      modules = [ ./hosts/kronus/configuration.nix ];#This is the path to the configuration.nix file that contains the specific settings for this machine. More files can be added to the modules array to include more configurations.
     };
   };
 }
