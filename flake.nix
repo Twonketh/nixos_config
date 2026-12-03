@@ -16,7 +16,7 @@
       modules = [ 
         ./hosts/kronus/configuration.nix 
         home-manager.nixosModules.home-manager
-        { home-manager.sharedModules = [inputs.caelestia-shell.homeManagerModules.default ]; }];
+        { home-manager.sharedModules = [caelestia-shell.homeManagerModules.default ]; }];
       #This is the path to the configuration.nix file that contains the specific settings for this machine. More files can be added to the modules array to include more configurations.
     };
   };
