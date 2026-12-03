@@ -12,14 +12,30 @@
 
   time.timeZone = "Europe/Stockholm";
 
-  # FILL IN: use the same username you pick in the installer
   users.users.saga = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" ];
+    hashedPassword = "$y$j9T$NgUZHuNiBU7Slki8J0XrK.$S73ulb2Pbvee.TW05.kzH5ytSv2LLh10W5hRyNf4gr0";
   };
 
+  users.mutableUsers = false;
+
+  programs.hyprland = { enable = true; withUWSM = true; };
+
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  environment.systemPackages = with pkgs; [ git ];
+  environment.systemPackages = with pkgs; [ git, kitty ];
+  home-manager = {
+    backupFileExtension = "bak";
+
+    useGlobalPkgs = true;
+    useUserPackages = true;
+
+    users.saga = { 
+      programs.homeManager.users = true; 
+      wayland.windowManager.hyprland = true; 
+      systemd.enable = false; 
+    }; 
+  };
 
   # FILL IN: copy the number from /etc/nixos/configuration.nix after install.
   # Never change it afterwards.
