@@ -32,6 +32,7 @@
 
     users.saga = { 
       programs.home-manager.enable = true; 
+      programs.caelestia.enable = true;
       home.stateVersion = config.system.stateVersion;
       wayland.windowManager.hyprland = {
         enable = true;
