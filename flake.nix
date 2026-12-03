@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    home-manager = { url = "github:nix-community/home-manager"; follows = "nixpkgs"; };
+    home-manager = { url = "github:nix-community/home-manager"; inputs.nixpkgs.follows = "nixpkgs"; };
   }; # This is the flake input that provides the Nixpkgs package set. Essentially what different things my specific repo should use to build the system. In this case, it is using the unstable channel of NixOS.
 
   outputs = { nixpkgs, home-manager, ... }: {

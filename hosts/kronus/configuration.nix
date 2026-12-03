@@ -23,7 +23,7 @@
   programs.hyprland = { enable = true; withUWSM = true; };
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-  environment.systemPackages = with pkgs; [ git, kitty ];
+  environment.systemPackages = with pkgs; [ git kitty ];
   home-manager = {
     backupFileExtension = "bak";
 
@@ -31,10 +31,13 @@
     useUserPackages = true;
 
     users.saga = { 
-      programs.homeManager.users = true; 
-      wayland.windowManager.hyprland = true; 
-      systemd.enable = false; 
-    }; 
+      programs.home-manager.enable = true; 
+      home.stateVersion = config.system.stateVersion;
+      wayland.windowManager.hyprland = {
+        enable = true;
+        systemd.enable = false;
+      };
+    };
   };
 
   # FILL IN: copy the number from /etc/nixos/configuration.nix after install.
