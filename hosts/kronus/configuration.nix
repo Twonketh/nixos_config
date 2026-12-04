@@ -53,5 +53,55 @@
     };
   };
 
+  preservation = {
+    enable = true;
+    preserveAt."/persistent" = {
+      directories = [ 
+        "/etc/secureboot"
+        "/var/lib/fprint"
+        "/var/lib/fwupd"
+        "/var/lib/libvirt"
+        "/var/lib/power-profiles-daemon"
+        "/var/lib/systemd/coredump"
+        "/var/lib/systemd/rfkill"
+        "/var/lib/systemd/timers"
+        "/var/log"
+        {
+          directory = "/var/lib/nixos";
+          inInitrd = true;
+        }
+      ];
+      files = [
+        {
+          file = "/etc/machine-id";
+          inInitrd = true;
+        }
+        {
+          file = "/etc/ssh/ssh_host_ed25519_key";
+          how = "symlink";
+          configureParent = true;
+          inInitrd = true;
+          mode = "0600";
+        }
+        {
+          file = "/etc/ssh/ssh_host_ed25519_key.pub";
+          how = "symlink";
+          configureParent = true;
+          inInitrd = true;
+        }
+        {
+          file = "/v ar/lib/systemd/random-seed";
+          how = "symlink";
+          inInitrd = true;
+          configureParent = true;
+          mode = "0600";
+        }
+      ]
+    };
+    autoBackup.enable = true;
+    autoBackup.interval = "daily";
+    autoBackup.keepDays = 7;
+  }
+
   system.stateVersion = "26.11";
 }

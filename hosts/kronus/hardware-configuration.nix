@@ -14,6 +14,7 @@
       device = "/dev/disk/by-uuid/e0f495b6-8445-40c8-a4f3-40ec06de7c10";
       fsType = "btrfs";
       options = [ "noatime" "compress=zstd" "subvol=persistent" ];
+      neededForBoot = true;
     };
 
     fileSystems."/nix" = {
