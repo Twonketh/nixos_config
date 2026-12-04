@@ -3,6 +3,22 @@
 {
   imports = [ ./hardware-configuration.nix ];
 
+  nixpkgs.config.allowUnfree = true;
+
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+
+  services.xserver.videoDrivers = ["nvidia"];
+
+  hardware.nvidia = {
+    modesetting.enable = true;
+    open = true;
+    nvidiaSettings = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+  };
+
   # Bootloader: CHECK this against /etc/nixos/configuration.nix after install
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -89,7 +105,7 @@
           inInitrd = true;
         }
         {
-          file = "/v ar/lib/systemd/random-seed";
+          file = "/var/lib/systemd/random-seed";
           how = "symlink";
           inInitrd = true;
           configureParent = true;
