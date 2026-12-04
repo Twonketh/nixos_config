@@ -8,11 +8,16 @@
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    caelestia-dots = {
+      url = "github:caelestia-dots/caelestia";
+      flake = false;
+    };
   }; # This is the flake input that provides the Nixpkgs package set. Essentially what different things my specific repo should use to build the system. In this case, it is using the unstable channel of NixOS.
 
-  outputs = { nixpkgs, home-manager, caelestia-shell, ... }: {
+  outputs = { nixpkgs, home-manager, caelestia-shell, caelestia-dots, ... }: {
     nixosConfigurations.kronus = nixpkgs.lib.nixosSystem {#nixosSystem makes the settings into a full operating system.
       system = "x86_64-linux";#Type of processor architecture. In this case, it is a 64-bit Intel/AMD processor.
+      specialArgs = { inherit caelestia-dots; };
       modules = [ 
         ./hosts/kronus/configuration.nix 
         home-manager.nixosModules.home-manager

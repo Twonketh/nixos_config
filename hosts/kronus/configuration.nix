@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, caelestia-dots, ... }:
 
 {
   imports = [ ./hardware-configuration.nix ];
@@ -32,16 +32,26 @@
 
     users.saga = { 
       programs.home-manager.enable = true; 
-      programs.caelestia.enable = true;
+      programs.caelestia = {
+        enable =true;
+        cli.enable = true;
+      };
       home.stateVersion = config.system.stateVersion;
       wayland.windowManager.hyprland = {
         enable = true;
         systemd.enable = false;
       };
+
+      xdg.configFile = {
+        "hypr/hyprland.lua".source = "${caelestia-dots}/hypr/hyprland.lua";
+        "hypr/variables.lua".source = "${caelestia-dots}/hypr/variables.lua";
+        "hypr/hyprland".source = "${caelestia-dots}/hypr/hyprland";
+        "hypr/utils".source = "${caelestia-dots}/hypr/utils";
+        "hypr/scheme/default.lua".source = "${caelestia-dots}/hypr/scheme/default.lua";
+        };
+      };
     };
   };
 
-  # FILL IN: copy the number from /etc/nixos/configuration.nix after install.
-  # Never change it afterwards.
-  system.stateVersion = "XX.XX";
+  system.stateVersion = "26.11";
 }
