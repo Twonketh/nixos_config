@@ -51,7 +51,6 @@
         };
       };
     };
-  };
 
   preservation = {
     enable = true;
@@ -96,12 +95,9 @@
           configureParent = true;
           mode = "0600";
         }
-      ]
+      ];
     };
-    autoBackup.enable = true;
-    autoBackup.interval = "daily";
-    autoBackup.keepDays = 7;
-  }
+  };
 
   system.stateVersion = "26.11";
 }
